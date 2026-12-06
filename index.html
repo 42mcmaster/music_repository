@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas Karaoke Songs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a cheerful party songbook — warm, quick to scan, no clutter
+   IDEA: the printed song list taped up next to a karaoke machine
+   PICTURE: the searchable song list itself, under a pine-green header strung with ornaments
+   COLOUR and TYPE: pine green field, cranberry buttons, gold stars; Fraunces titles, Nunito text
+   LAYOUT: header + search bar, A–Z jump row, alphabetical letter groups of song rows */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf6,#0c1512);--card:light-dark(#ffffff,#13211c);--ink:light-dark(#14231d,#eef3ef);
+--mute:light-dark(#5a6b63,#9fb3aa);--line:light-dark(#e3e7e2,#22352d);
+--pine:#0f3b2e;--berry:#c8102e;--berry2:light-dark(#a50d26,#ff5a6e);--gold:#f2b632}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Fraunces,Georgia,serif;margin:0}
+html{scroll-padding-top:150px}
+button,input{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--pine);color:#fff;position:relative;overflow:hidden}
+.top .in{max-width:1000px;margin:0 auto;padding:52px max(5vw,16px) 26px}
+.top h1{font-size:clamp(32px,6vw,50px);line-height:1.05;text-wrap:balance}
+.top p{margin:8px 0 0;color:#cfe3d9;max-width:60ch}
+.garland{position:absolute;inset:0 0 auto 0;height:48px;width:100%}
+.search{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.search input{flex:1 1 260px;height:52px;border-radius:12px;border:0;padding:0 16px;font-size:17px;background:#fff;color:#14231d}
+.search input:focus{outline:3px solid var(--gold);outline-offset:2px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{height:52px;padding:0 16px;border-radius:12px;border:2px solid #ffffff55;background:transparent;color:#fff;font-weight:700;cursor:pointer}
+.chip[aria-pressed=true]{background:#fff;color:var(--pine);border-color:#fff}
+.chip:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+</style>
+<header class="top">
+  <svg class="garland" viewBox="0 0 1000 48" preserveAspectRatio="xMidYMin meet" aria-hidden="true" id="garland"></svg>
+  <div class="in">
+    <h1>Christmas Karaoke</h1>
+    <p>Search for a song, or scroll the list. Starred songs are the all-time favorites. Tap a song to open its karaoke video on YouTube.</p>
+    <form class="search" id="form" role="search">
+      <input id="q" type="search" placeholder="Search a song or artist…" aria-label="Search songs" autocomplete="off">
+      <div class="chips">
+        <button type="button" class="chip" data-f="all" aria-pressed="true">All songs</button>
+        <button type="button" class="chip" data-f="fav" aria-pressed="false">★ Favorites</button>
+        <button type="button" class="chip" data-f="carol" aria-pressed="false">Carols</button>
+      </div>
+    </form>
+  </div>
+</header>
+
+<style>
+.az{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.az .in{max-width:1000px;margin:0 auto;padding:8px max(5vw,16px);display:flex;flex-wrap:wrap;gap:2px;align-items:center}
+.az a,.az span{display:inline-grid;place-items:center;min-width:32px;height:36px;border-radius:8px;font-weight:800;text-decoration:none;color:var(--berry2)}
+.az a:hover,.az a:focus-visible{background:var(--line);outline:none}
+.az span{color:var(--line)}
+.count{margin-left:auto;color:var(--mute);font-size:14px;padding-left:12px}
+</style>
+<nav class="az" aria-label="Jump to letter"><div class="in" id="az"></div></nav>
+
+<style>
+main{max-width:1000px;margin:0 auto;padding:18px max(5vw,16px) 60px}
+.grp h2{font-size:28px;color:var(--berry2);margin:26px 0 8px;padding-bottom:4px;border-bottom:2px solid var(--line)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px}
+.song{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:inherit;transition:transform .12s,border-color .12s}
+.song:hover,.song:focus-visible{border-color:var(--berry);transform:translateY(-1px);outline:none}
+.song.fav{border-color:light-dark(#f0d48a,#5c4a17);background:light-dark(#fffaeb,#1d2018)}
+.star{flex:none;width:22px;color:var(--gold);font-size:20px;text-align:center}
+.t{flex:1}
+.t b{display:block;font-weight:800;line-height:1.25}
+.t small{color:var(--mute);font-size:14px}
+.go{flex:none;font-size:13px;font-weight:800;padding:6px 10px;border-radius:999px;background:var(--berry);color:#fff;white-space:nowrap}
+.go.s{background:transparent;color:var(--mute);border:1px solid var(--line)}
+.empty{padding:50px 0;text-align:center;color:var(--mute)}
+.note{margin-top:40px;font-size:14px;color:var(--mute)}
+</style>
+<main>
+  <div id="out"></div>
+  <p class="note">Songs marked <b>Video</b> link straight to a chosen karaoke version. Songs marked <b>Search</b> open a YouTube search for that song's karaoke version until a video link is added.</p>
+</main>
+
+<script>
+{
+/* ---------- SONG LIST ----------
+   To add a karaoke video: paste the YouTube link into url:"" for that song.
+   fav:1 = starred favorite.  carol:1 = traditional carol.            */
+const SONGS = [
+{t:"All I Want for Christmas Is You",a:"Mariah Carey",fav:1,url:"https://www.youtube.com/watch?v=l3iEnBThkIc"},
+{t:"All I Want for Christmas Is My Two Front Teeth",a:"Spike Jones",url:"https://www.youtube.com/watch?v=jo9JqFj3oKo"},
+{t:"Baby, It's Cold Outside",a:"Dean Martin & Doris Day",url:"https://www.youtube.com/watch?v=y65kP4-HJak"},
+{t:"Blue Christmas",a:"Elvis Presley",url:"https://www.youtube.com/watch?v=YWcVrKeOVY8"},
+{t:"Christmas (Baby Please Come Home)",a:"Darlene Love",url:"https://www.youtube.com/watch?v=b5vrOlvZN5c"},
+{t:"Christmas Tree Farm",a:"Taylor Swift",url:"https://www.youtube.com/watch?v=AWgw7_QZELg"},
+{t:"Cozy Little Christmas",a:"Katy Perry",url:"https://www.youtube.com/watch?v=ezhb6uUMRTc"},
+{t:"Deck the Halls",a:"Punk rock instrumental",carol:1,url:"https://www.youtube.com/watch?v=BzLlNwP3GYc"},
+{t:"Do You Hear What I Hear?",a:"Bing Crosby",url:"https://www.youtube.com/watch?v=SO7W40HioX8"},
+{t:"Driving Home for Christmas",a:"Chris Rea",url:"https://www.youtube.com/watch?v=4v6_CbUv90A"},
+{t:"Feliz Navidad",a:"José Feliciano",fav:1,url:"https://www.youtube.com/watch?v=eWTgTeedLCM"},
+{t:"Frosty the Snowman",a:"Gene Autry",url:"https://www.youtube.com/watch?v=kB5StbveQX0"},
+{t:"Grandma Got Run Over by a Reindeer",a:"Elmo & Patsy",url:"https://www.youtube.com/watch?v=QkW338C8ZLk"},
+{t:"Happy Xmas (War Is Over)",a:"John Lennon & Yoko Ono",url:"https://www.youtube.com/watch?v=lNjst3_J0To"},
+{t:"Hard Candy Christmas",a:"Dolly Parton",url:"https://www.youtube.com/watch?v=urvpUdFhng8"},
+{t:"Have Yourself a Merry Little Christmas",a:"Michael Bublé",url:"https://www.youtube.com/watch?v=-NEfq3FKkyM"},
+{t:"Here Comes Santa Claus",a:"Gene Autry",url:"https://www.youtube.com/watch?v=8KShnKiglxs"},
+{t:"A Holly Jolly Christmas",a:"Burl Ives",fav:1,sort:"Holly Jolly Christmas",url:"https://www.youtube.com/watch?v=-CD1BNC7lkE"},
+{t:"(There's No Place Like) Home for the Holidays",a:"Perry Como",sort:"Home for the Holidays",url:"https://www.youtube.com/watch?v=vkP1meTB_lw"},
+{t:"I Saw Mommy Kissing Santa Claus",a:"The Jackson 5",url:"https://www.youtube.com/watch?v=jubZCLBwyZs"},
+{t:"I'll Be Home for Christmas",a:"Bing Crosby",url:"https://www.youtube.com/watch?v=XvH0ciH8_Pw"},
+{t:"It's Beginning to Look a Lot Like Christmas",a:"Michael Bublé",fav:1,url:"https://www.youtube.com/watch?v=vuNP7Y42wgg"},
+{t:"It's the Most Wonderful Time of the Year",a:"Andy Williams",fav:1,url:"https://www.youtube.com/watch?v=BNs0UJUQnrk"},
+{t:"Last Christmas",a:"Wham!",fav:1,url:"https://www.youtube.com/watch?v=jgtmmNtPc-k"},
+{t:"Let It Snow! Let It Snow! Let It Snow!",a:"Frank Sinatra",fav:1,url:"https://www.youtube.com/watch?v=5x2eUiVDJTA"},
+{t:"Little Saint Nick",a:"The Beach Boys",url:"https://www.youtube.com/watch?v=Ne9lHdoAR_o"},
+{t:"Mele Kalikimaka",a:"Bing Crosby",url:"https://www.youtube.com/watch?v=4_a_SeMMM4Q"},
+{t:"Merry Christmas",a:"Ed Sheeran & Elton John",url:"https://www.youtube.com/watch?v=H41GzfHVA-M"},
+{t:"Mistletoe",a:"Justin Bieber (acoustic)",url:"https://www.youtube.com/watch?v=qEauGBx9iNU"},
+{t:"Oh Santa!",a:"Mariah Carey, Ariana Grande & Jennifer Hudson",url:"https://www.youtube.com/watch?v=R6QZOMSbBKY"},
+{t:"Rockin' Around the Christmas Tree",a:"Brenda Lee",fav:1,url:"https://www.youtube.com/watch?v=3KgmTWTClDc"},
+{t:"Rudolph the Red-Nosed Reindeer",a:"Gene Autry",fav:1,url:"https://www.youtube.com/watch?v=UaL1fazLOeI"},
+{t:"Run Rudolph Run",a:"Sara Evans",url:"https://www.youtube.com/watch?v=kErWfhSbR6Q"},
+{t:"Santa Claus Is Comin' to Town",a:"Michael Bublé",url:"https://www.youtube.com/watch?v=ksMmxyRTqRU"},
+{t:"Santa Claus Is Comin' to Town",a:"Bruce Springsteen",url:"https://www.youtube.com/watch?v=RET_fQRApyo"},
+{t:"Santa Tell Me",a:"Ariana Grande",url:"https://www.youtube.com/watch?v=R06HaEhzVZ0"},
+{t:"Silver Bells",a:"Dean Martin",url:"https://www.youtube.com/watch?v=H7PGapFmiTA"},
+{t:"Sleigh Ride",a:"The Ronettes",url:"https://www.youtube.com/watch?v=zTreBbVpYgw"},
+{t:"Step Into Christmas",a:"Elton John",url:"https://www.youtube.com/watch?v=NHn5OjNBaJQ"},
+{t:"The Christmas Song (Chestnuts Roasting on an Open Fire)",a:"Nat King Cole",fav:1,sort:"Christmas Song",url:"https://www.youtube.com/watch?v=Dde6wXLt4Dg"},
+{t:"Underneath the Tree",a:"Kelly Clarkson",url:"https://www.youtube.com/watch?v=to3SzTSZJV4"},
+{t:"Twelve Days of Christmas",a:"Traditional",carol:1,url:"https://www.youtube.com/watch?v=TQ1i86WuieM"},
+{t:"Up on the Housetop",a:"Gene Autry",url:"https://www.youtube.com/watch?v=yqu-m153SSo"},
+{t:"We Wish You a Merry Christmas",a:"Traditional",carol:1,url:"https://www.youtube.com/watch?v=Igp52tNIuIY"},
+{t:"Where Are You Christmas?",a:"Faith Hill",url:"https://www.youtube.com/watch?v=e9CKSeBkoCI"},
+{t:"White Christmas",a:"Bing Crosby",fav:1,url:"https://www.youtube.com/watch?v=ie-VQHGiAgA"},
+{t:"Winter Wonderland",a:"Perry Como",url:"https://www.youtube.com/watch?v=o79y7RD_51M"},
+{t:"Wonderful Christmastime",a:"Paul McCartney",url:"https://www.youtube.com/watch?v=KqZe0-FTJIY"},
+{t:"You're a Mean One, Mr. Grinch",a:"Thurl Ravenscroft",fav:1,url:"https://www.youtube.com/watch?v=M_r1551qI6k"},
+{t:"Christmas (Baby Please Come Home)",a:"U2",url:"https://www.youtube.com/watch?v=hi6y0FIQRXU"},
+{t:"Winter Wonderland",a:"Eurythmics",url:"https://www.youtube.com/watch?v=wO6o7zbsq2c"},
+{t:"Jingle Bell Rock",a:"Hall & Oates",fav:1,url:"https://www.youtube.com/watch?v=EOS8jtuzM1c"},
+{t:"That Spirit of Christmas",a:"Ray Charles",url:"https://www.youtube.com/watch?v=tcpBMMkPRRg"},
+{t:"Stop the Cavalry",a:"Jona Lewie",url:"https://www.youtube.com/watch?v=QSv4cDEr_qc"},
+{t:"Santa Baby",a:"Madonna",url:"https://www.youtube.com/watch?v=9Ge1KuaVtFM"},
+{t:"Have Yourself a Merry Little Christmas",a:"The Pretenders",url:"https://www.youtube.com/watch?v=LeUSX1aZ0_Y"},
+{t:"The Little Drummer Boy",a:"Bob Seger & The Silver Bullet Band",sort:"Little Drummer Boy",url:"https://www.youtube.com/watch?v=1ouRSZYmpEE"},
+{t:"Do You Hear What I Hear?",a:"Johnny Mathis",url:"https://www.youtube.com/watch?v=XUHKHEkceg0"},
+{t:"Mistletoe and Wine",a:"Cliff Richard",url:"https://www.youtube.com/watch?v=apqDlXln7as"},
+{t:"Merry Xmas Everybody",a:"Oasis",url:"https://www.youtube.com/watch?v=mEFdUJ7rFFI"},
+{t:"Walking in the Air",a:"Aled Jones",url:"https://www.youtube.com/watch?v=zEOXcqIR7u4"},
+];
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9 ]/g,"");
+const key = s => norm(s.sort || s.t.replace(/^(the|a|an) /i,"").replace(/^\(.*?\)\s*/,""));
+SONGS.sort((x,y) => key(x).localeCompare(key(y)));
+
+const link = s => s.url ? s.url :
+  "https://www.youtube.com/results?search_query=" + encodeURIComponent(s.t + (s.a==="Traditional"?"":" "+s.a) + " karaoke lyrics");
+
+const out = document.getElementById("out"), q = document.getElementById("q"), az = document.getElementById("az");
+let filter = "all";
+
+function render(){
+  const words = norm(q.value).split(" ").filter(Boolean);
+  const list = SONGS.filter(s => {
+    if (filter==="fav" && !s.fav) return false;
+    if (filter==="carol" && !s.carol) return false;
+    const hay = norm(s.t+" "+s.a);
+    return words.every(w => hay.includes(w));
+  });
+  const groups = {};
+  list.forEach(s => { const L = key(s)[0].toUpperCase(); (groups[L] ||= []).push(s); });
+  const letters = Object.keys(groups);
+  out.innerHTML = list.length ? letters.map(L => `
+    <section class="grp" id="l-${L}"><h2>${L}</h2><div class="list">${groups[L].map(s => `
+      <a class="song${s.fav?" fav":""}" href="${esc(link(s))}" target="_blank" rel="noopener">
+        <span class="star" aria-label="${s.fav?"Favorite":""}">${s.fav?"★":""}</span>
+        <span class="t"><b>${esc(s.t)}</b><small>${esc(s.a)}</small></span>
+        <span class="go${s.url?"":" s"}">${s.url?"▶ Video":"Search"}</span>
+      </a>`).join("")}</div></section>`).join("")
+    : `<p class="empty">No songs match “${esc(q.value)}”. Try a shorter search.</p>`;
+  az.innerHTML = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(L =>
+    groups[L] ? `<a href="#l-${L}">${L}</a>` : `<span aria-hidden="true">${L}</span>`).join("")
+    + `<span class="count">${list.length} of ${SONGS.length} songs</span>`;
+}
+
+document.getElementById("form").addEventListener("submit", e => e.preventDefault());
+q.addEventListener("input", render);
+document.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => {
+  filter = b.dataset.f;
+  document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c===b));
+  render();
+}));
+az.addEventListener("click", e => {
+  const a = e.target.closest("a"); if (!a) return;
+  e.preventDefault(); document.querySelector(a.getAttribute("href"))?.scrollIntoView({behavior:"smooth"});
+});
+
+/* garland of ornaments across the header */
+const cols = ["#c8102e","#f2b632","#ffffff","#3fa66b"];
+let g = `<path d="M0 6 Q125 30 250 6 T500 6 T750 6 T1000 6" fill="none" stroke="#2f6b55" stroke-width="3"/>`;
+for (let i=0;i<20;i++){
+  const x = 25 + i*50, y = 6 + 22*Math.sin(Math.PI*((x%250)/250)) * 0.9;
+  g += `<line x1="${x}" y1="${y-2}" x2="${x}" y2="${y+6}" stroke="#2f6b55" stroke-width="2"/>
+        <circle cx="${x}" cy="${y+13}" r="8" fill="${cols[i%4]}"/>
+        <circle cx="${x-3}" cy="${y+10}" r="2.5" fill="#ffffff" opacity=".6"/>`;
+}
+document.getElementById("garland").innerHTML = g;
+
+render();
+}
+</script>
+</body>
+</html>
