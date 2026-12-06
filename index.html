@@ -51,7 +51,8 @@ button,input{font:inherit}
       <div class="chips">
         <button type="button" class="chip" data-f="all" aria-pressed="true">All songs</button>
         <button type="button" class="chip" data-f="fav" aria-pressed="false">★ Favorites</button>
-        <button type="button" class="chip" data-f="carol" aria-pressed="false">Carols</button>
+        <button type="button" class="chip" data-f="classic" aria-pressed="false">Classics</button>
+        <button type="button" class="chip" data-f="pop" aria-pressed="false">Pop</button>
       </div>
     </form>
   </div>
@@ -91,66 +92,66 @@ main{max-width:1000px;margin:0 auto;padding:18px max(5vw,16px) 60px}
 {
 /* ---------- SONG LIST ----------
    To add a karaoke video: paste the YouTube link into url:"" for that song.
-   fav:1 = starred favorite.  carol:1 = traditional carol.            */
+   fav:1 = starred favorite.  classic:1 = older classic (everything else shows under Pop).            */
 const SONGS = [
 {t:"All I Want for Christmas Is You",a:"Mariah Carey",fav:1,url:"https://www.youtube.com/watch?v=l3iEnBThkIc"},
-{t:"All I Want for Christmas Is My Two Front Teeth",a:"Spike Jones",url:"https://www.youtube.com/watch?v=jo9JqFj3oKo"},
-{t:"Baby, It's Cold Outside",a:"Dean Martin & Doris Day",url:"https://www.youtube.com/watch?v=y65kP4-HJak"},
-{t:"Blue Christmas",a:"Elvis Presley",url:"https://www.youtube.com/watch?v=YWcVrKeOVY8"},
-{t:"Christmas (Baby Please Come Home)",a:"Darlene Love",url:"https://www.youtube.com/watch?v=b5vrOlvZN5c"},
-{t:"Christmas Tree Farm",a:"Taylor Swift",url:"https://www.youtube.com/watch?v=AWgw7_QZELg"},
+{t:"All I Want for Christmas Is My Two Front Teeth",a:"Spike Jones",classic:1,url:"https://www.youtube.com/watch?v=jo9JqFj3oKo"},
+{t:"Baby, It's Cold Outside",a:"Dean Martin & Doris Day",classic:1,url:"https://www.youtube.com/watch?v=y65kP4-HJak"},
+{t:"Blue Christmas",a:"Elvis Presley",fav:1,classic:1,url:"https://www.youtube.com/watch?v=YWcVrKeOVY8"},
+{t:"Christmas (Baby Please Come Home)",a:"Darlene Love",fav:1,classic:1,url:"https://www.youtube.com/watch?v=b5vrOlvZN5c"},
+{t:"Christmas Tree Farm",a:"Taylor Swift",fav:1,url:"https://www.youtube.com/watch?v=AWgw7_QZELg"},
 {t:"Cozy Little Christmas",a:"Katy Perry",url:"https://www.youtube.com/watch?v=ezhb6uUMRTc"},
-{t:"Deck the Halls",a:"Punk rock instrumental",carol:1,url:"https://www.youtube.com/watch?v=BzLlNwP3GYc"},
-{t:"Do You Hear What I Hear?",a:"Bing Crosby",url:"https://www.youtube.com/watch?v=SO7W40HioX8"},
+{t:"Deck the Halls",a:"Punk rock instrumental",url:"https://www.youtube.com/watch?v=BzLlNwP3GYc"},
+{t:"Do You Hear What I Hear?",a:"Bing Crosby",classic:1,url:"https://www.youtube.com/watch?v=SO7W40HioX8"},
 {t:"Driving Home for Christmas",a:"Chris Rea",url:"https://www.youtube.com/watch?v=4v6_CbUv90A"},
 {t:"Feliz Navidad",a:"José Feliciano",fav:1,url:"https://www.youtube.com/watch?v=eWTgTeedLCM"},
-{t:"Frosty the Snowman",a:"Gene Autry",url:"https://www.youtube.com/watch?v=kB5StbveQX0"},
-{t:"Grandma Got Run Over by a Reindeer",a:"Elmo & Patsy",url:"https://www.youtube.com/watch?v=QkW338C8ZLk"},
-{t:"Happy Xmas (War Is Over)",a:"John Lennon & Yoko Ono",url:"https://www.youtube.com/watch?v=lNjst3_J0To"},
+{t:"Frosty the Snowman",a:"Gene Autry",classic:1,url:"https://www.youtube.com/watch?v=kB5StbveQX0"},
+{t:"Grandma Got Run Over by a Reindeer",a:"Elmo & Patsy",fav:1,url:"https://www.youtube.com/watch?v=QkW338C8ZLk"},
+{t:"Happy Xmas (War Is Over)",a:"John Lennon & Yoko Ono",fav:1,url:"https://www.youtube.com/watch?v=lNjst3_J0To"},
 {t:"Hard Candy Christmas",a:"Dolly Parton",url:"https://www.youtube.com/watch?v=urvpUdFhng8"},
-{t:"Have Yourself a Merry Little Christmas",a:"Michael Bublé",url:"https://www.youtube.com/watch?v=-NEfq3FKkyM"},
-{t:"Here Comes Santa Claus",a:"Gene Autry",url:"https://www.youtube.com/watch?v=8KShnKiglxs"},
-{t:"A Holly Jolly Christmas",a:"Burl Ives",fav:1,sort:"Holly Jolly Christmas",url:"https://www.youtube.com/watch?v=-CD1BNC7lkE"},
-{t:"(There's No Place Like) Home for the Holidays",a:"Perry Como",sort:"Home for the Holidays",url:"https://www.youtube.com/watch?v=vkP1meTB_lw"},
-{t:"I Saw Mommy Kissing Santa Claus",a:"The Jackson 5",url:"https://www.youtube.com/watch?v=jubZCLBwyZs"},
-{t:"I'll Be Home for Christmas",a:"Bing Crosby",url:"https://www.youtube.com/watch?v=XvH0ciH8_Pw"},
+{t:"Have Yourself a Merry Little Christmas",a:"Michael Bublé",fav:1,url:"https://www.youtube.com/watch?v=-NEfq3FKkyM"},
+{t:"Here Comes Santa Claus",a:"Gene Autry",classic:1,url:"https://www.youtube.com/watch?v=8KShnKiglxs"},
+{t:"A Holly Jolly Christmas",a:"Burl Ives",fav:1,sort:"Holly Jolly Christmas",classic:1,url:"https://www.youtube.com/watch?v=-CD1BNC7lkE"},
+{t:"(There's No Place Like) Home for the Holidays",a:"Perry Como",sort:"Home for the Holidays",classic:1,url:"https://www.youtube.com/watch?v=vkP1meTB_lw"},
+{t:"I Saw Mommy Kissing Santa Claus",a:"The Jackson 5",classic:1,url:"https://www.youtube.com/watch?v=jubZCLBwyZs"},
+{t:"I'll Be Home for Christmas",a:"Bing Crosby",classic:1,url:"https://www.youtube.com/watch?v=XvH0ciH8_Pw"},
 {t:"It's Beginning to Look a Lot Like Christmas",a:"Michael Bublé",fav:1,url:"https://www.youtube.com/watch?v=vuNP7Y42wgg"},
-{t:"It's the Most Wonderful Time of the Year",a:"Andy Williams",fav:1,url:"https://www.youtube.com/watch?v=BNs0UJUQnrk"},
+{t:"It's the Most Wonderful Time of the Year",a:"Andy Williams",fav:1,classic:1,url:"https://www.youtube.com/watch?v=BNs0UJUQnrk"},
 {t:"Last Christmas",a:"Wham!",fav:1,url:"https://www.youtube.com/watch?v=jgtmmNtPc-k"},
-{t:"Let It Snow! Let It Snow! Let It Snow!",a:"Frank Sinatra",fav:1,url:"https://www.youtube.com/watch?v=5x2eUiVDJTA"},
-{t:"Little Saint Nick",a:"The Beach Boys",url:"https://www.youtube.com/watch?v=Ne9lHdoAR_o"},
-{t:"Mele Kalikimaka",a:"Bing Crosby",url:"https://www.youtube.com/watch?v=4_a_SeMMM4Q"},
+{t:"Let It Snow! Let It Snow! Let It Snow!",a:"Frank Sinatra",fav:1,classic:1,url:"https://www.youtube.com/watch?v=5x2eUiVDJTA"},
+{t:"Little Saint Nick",a:"The Beach Boys",fav:1,classic:1,url:"https://www.youtube.com/watch?v=Ne9lHdoAR_o"},
+{t:"Mele Kalikimaka",a:"Bing Crosby",classic:1,url:"https://www.youtube.com/watch?v=4_a_SeMMM4Q"},
 {t:"Merry Christmas",a:"Ed Sheeran & Elton John",url:"https://www.youtube.com/watch?v=H41GzfHVA-M"},
 {t:"Mistletoe",a:"Justin Bieber (acoustic)",url:"https://www.youtube.com/watch?v=qEauGBx9iNU"},
 {t:"Oh Santa!",a:"Mariah Carey, Ariana Grande & Jennifer Hudson",url:"https://www.youtube.com/watch?v=R6QZOMSbBKY"},
-{t:"Rockin' Around the Christmas Tree",a:"Brenda Lee",fav:1,url:"https://www.youtube.com/watch?v=3KgmTWTClDc"},
-{t:"Rudolph the Red-Nosed Reindeer",a:"Gene Autry",fav:1,url:"https://www.youtube.com/watch?v=UaL1fazLOeI"},
+{t:"Rockin' Around the Christmas Tree",a:"Brenda Lee",fav:1,classic:1,url:"https://www.youtube.com/watch?v=3KgmTWTClDc"},
+{t:"Rudolph the Red-Nosed Reindeer",a:"Gene Autry",fav:1,classic:1,url:"https://www.youtube.com/watch?v=UaL1fazLOeI"},
 {t:"Run Rudolph Run",a:"Sara Evans",url:"https://www.youtube.com/watch?v=kErWfhSbR6Q"},
-{t:"Santa Claus Is Comin' to Town",a:"Michael Bublé",url:"https://www.youtube.com/watch?v=ksMmxyRTqRU"},
+{t:"Santa Claus Is Comin' to Town",a:"Michael Bublé",fav:1,url:"https://www.youtube.com/watch?v=ksMmxyRTqRU"},
 {t:"Santa Claus Is Comin' to Town",a:"Bruce Springsteen",url:"https://www.youtube.com/watch?v=RET_fQRApyo"},
-{t:"Santa Tell Me",a:"Ariana Grande",url:"https://www.youtube.com/watch?v=R06HaEhzVZ0"},
-{t:"Silver Bells",a:"Dean Martin",url:"https://www.youtube.com/watch?v=H7PGapFmiTA"},
-{t:"Sleigh Ride",a:"The Ronettes",url:"https://www.youtube.com/watch?v=zTreBbVpYgw"},
-{t:"Step Into Christmas",a:"Elton John",url:"https://www.youtube.com/watch?v=NHn5OjNBaJQ"},
-{t:"The Christmas Song (Chestnuts Roasting on an Open Fire)",a:"Nat King Cole",fav:1,sort:"Christmas Song",url:"https://www.youtube.com/watch?v=Dde6wXLt4Dg"},
-{t:"Underneath the Tree",a:"Kelly Clarkson",url:"https://www.youtube.com/watch?v=to3SzTSZJV4"},
-{t:"Twelve Days of Christmas",a:"Traditional",carol:1,url:"https://www.youtube.com/watch?v=TQ1i86WuieM"},
-{t:"Up on the Housetop",a:"Gene Autry",url:"https://www.youtube.com/watch?v=yqu-m153SSo"},
-{t:"We Wish You a Merry Christmas",a:"Traditional",carol:1,url:"https://www.youtube.com/watch?v=Igp52tNIuIY"},
+{t:"Santa Tell Me",a:"Ariana Grande",fav:1,url:"https://www.youtube.com/watch?v=R06HaEhzVZ0"},
+{t:"Silver Bells",a:"Dean Martin",classic:1,url:"https://www.youtube.com/watch?v=H7PGapFmiTA"},
+{t:"Sleigh Ride",a:"The Ronettes",fav:1,classic:1,url:"https://www.youtube.com/watch?v=zTreBbVpYgw"},
+{t:"Step Into Christmas",a:"Elton John",fav:1,url:"https://www.youtube.com/watch?v=NHn5OjNBaJQ"},
+{t:"The Christmas Song (Chestnuts Roasting on an Open Fire)",a:"Nat King Cole",fav:1,sort:"Christmas Song",classic:1,url:"https://www.youtube.com/watch?v=Dde6wXLt4Dg"},
+{t:"Underneath the Tree",a:"Kelly Clarkson",fav:1,url:"https://www.youtube.com/watch?v=to3SzTSZJV4"},
+{t:"Twelve Days of Christmas",a:"Traditional",classic:1,url:"https://www.youtube.com/watch?v=TQ1i86WuieM"},
+{t:"Up on the Housetop",a:"Gene Autry",classic:1,url:"https://www.youtube.com/watch?v=yqu-m153SSo"},
+{t:"We Wish You a Merry Christmas",a:"Traditional",classic:1,url:"https://www.youtube.com/watch?v=Igp52tNIuIY"},
 {t:"Where Are You Christmas?",a:"Faith Hill",url:"https://www.youtube.com/watch?v=e9CKSeBkoCI"},
-{t:"White Christmas",a:"Bing Crosby",fav:1,url:"https://www.youtube.com/watch?v=ie-VQHGiAgA"},
-{t:"Winter Wonderland",a:"Perry Como",url:"https://www.youtube.com/watch?v=o79y7RD_51M"},
-{t:"Wonderful Christmastime",a:"Paul McCartney",url:"https://www.youtube.com/watch?v=KqZe0-FTJIY"},
-{t:"You're a Mean One, Mr. Grinch",a:"Thurl Ravenscroft",fav:1,url:"https://www.youtube.com/watch?v=M_r1551qI6k"},
+{t:"White Christmas",a:"Bing Crosby",fav:1,classic:1,url:"https://www.youtube.com/watch?v=ie-VQHGiAgA"},
+{t:"Winter Wonderland",a:"Perry Como",classic:1,url:"https://www.youtube.com/watch?v=o79y7RD_51M"},
+{t:"Wonderful Christmastime",a:"Paul McCartney",fav:1,url:"https://www.youtube.com/watch?v=KqZe0-FTJIY"},
+{t:"You're a Mean One, Mr. Grinch",a:"Thurl Ravenscroft",fav:1,classic:1,url:"https://www.youtube.com/watch?v=M_r1551qI6k"},
 {t:"Christmas (Baby Please Come Home)",a:"U2",url:"https://www.youtube.com/watch?v=hi6y0FIQRXU"},
 {t:"Winter Wonderland",a:"Eurythmics",url:"https://www.youtube.com/watch?v=wO6o7zbsq2c"},
 {t:"Jingle Bell Rock",a:"Hall & Oates",fav:1,url:"https://www.youtube.com/watch?v=EOS8jtuzM1c"},
 {t:"That Spirit of Christmas",a:"Ray Charles",url:"https://www.youtube.com/watch?v=tcpBMMkPRRg"},
 {t:"Stop the Cavalry",a:"Jona Lewie",url:"https://www.youtube.com/watch?v=QSv4cDEr_qc"},
-{t:"Santa Baby",a:"Madonna",url:"https://www.youtube.com/watch?v=9Ge1KuaVtFM"},
+{t:"Santa Baby",a:"Madonna",fav:1,url:"https://www.youtube.com/watch?v=9Ge1KuaVtFM"},
 {t:"Have Yourself a Merry Little Christmas",a:"The Pretenders",url:"https://www.youtube.com/watch?v=LeUSX1aZ0_Y"},
 {t:"The Little Drummer Boy",a:"Bob Seger & The Silver Bullet Band",sort:"Little Drummer Boy",url:"https://www.youtube.com/watch?v=1ouRSZYmpEE"},
-{t:"Do You Hear What I Hear?",a:"Johnny Mathis",url:"https://www.youtube.com/watch?v=XUHKHEkceg0"},
+{t:"Do You Hear What I Hear?",a:"Johnny Mathis",classic:1,url:"https://www.youtube.com/watch?v=XUHKHEkceg0"},
 {t:"Mistletoe and Wine",a:"Cliff Richard",url:"https://www.youtube.com/watch?v=apqDlXln7as"},
 {t:"Merry Xmas Everybody",a:"Oasis",url:"https://www.youtube.com/watch?v=mEFdUJ7rFFI"},
 {t:"Walking in the Air",a:"Aled Jones",url:"https://www.youtube.com/watch?v=zEOXcqIR7u4"},
@@ -171,7 +172,8 @@ function render(){
   const words = norm(q.value).split(" ").filter(Boolean);
   const list = SONGS.filter(s => {
     if (filter==="fav" && !s.fav) return false;
-    if (filter==="carol" && !s.carol) return false;
+    if (filter==="classic" && !s.classic) return false;
+    if (filter==="pop" && s.classic) return false;
     const hay = norm(s.t+" "+s.a);
     return words.every(w => hay.includes(w));
   });
