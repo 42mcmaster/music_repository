@@ -53,6 +53,7 @@ button,input{font:inherit}
         <button type="button" class="chip" data-f="fav" aria-pressed="false">★ Favorites</button>
         <button type="button" class="chip" data-f="classic" aria-pressed="false">Classics</button>
         <button type="button" class="chip" data-f="pop" aria-pressed="false">Pop</button>
+        <button type="button" class="chip" data-f="party" aria-pressed="false">🎤 Party Hits</button>
       </div>
     </form>
   </div>
@@ -81,6 +82,8 @@ main{max-width:1000px;margin:0 auto;padding:18px max(5vw,16px) 60px}
 .t small{color:var(--mute);font-size:14px}
 .go{flex:none;font-size:13px;font-weight:800;padding:6px 10px;border-radius:999px;background:var(--berry);color:#fff;white-space:nowrap}
 .go.s{background:transparent;color:var(--mute);border:1px solid var(--line)}
+.grp.party h2{margin-top:44px}
+.grp .sub{margin:-4px 0 10px;color:var(--mute);font-size:15px}
 .empty{padding:50px 0;text-align:center;color:var(--mute)}
 .note{margin-top:40px;font-size:14px;color:var(--mute)}
 </style>
@@ -92,7 +95,7 @@ main{max-width:1000px;margin:0 auto;padding:18px max(5vw,16px) 60px}
 {
 /* ---------- SONG LIST ----------
    To add a karaoke video: paste the YouTube link into url:"" for that song.
-   fav:1 = starred favorite.  classic:1 = older classic (everything else shows under Pop).            */
+   fav:1 = starred favorite.  party:1 = Party Hits section.  classic:1 = older classic (everything else shows under Pop).            */
 const SONGS = [
 {t:"All I Want for Christmas Is You",a:"Mariah Carey",fav:1,url:"https://www.youtube.com/watch?v=l3iEnBThkIc"},
 {t:"All I Want for Christmas Is My Two Front Teeth",a:"Spike Jones",classic:1,url:"https://www.youtube.com/watch?v=jo9JqFj3oKo"},
@@ -153,6 +156,37 @@ const SONGS = [
 {t:"Do You Hear What I Hear?",a:"Johnny Mathis",classic:1,url:"https://www.youtube.com/watch?v=XUHKHEkceg0"},
 {t:"Merry Xmas Everybody",a:"Oasis",url:"https://www.youtube.com/watch?v=mEFdUJ7rFFI"},
 {t:"Walking in the Air",a:"Aled Jones",url:"https://www.youtube.com/watch?v=zEOXcqIR7u4"},
+/* ---------- PARTY HITS (non-Christmas) ---------- */
+{t:"Don't Stop Believin'",a:"Journey",party:1,url:""},
+{t:"Livin' on a Prayer",a:"Bon Jovi",party:1,url:""},
+{t:"Sweet Caroline",a:"Neil Diamond",party:1,url:""},
+{t:"Bohemian Rhapsody",a:"Queen",party:1,url:""},
+{t:"Friends in Low Places",a:"Garth Brooks",party:1,url:""},
+{t:"I Wanna Dance with Somebody",a:"Whitney Houston",party:1,url:""},
+{t:"Total Eclipse of the Heart",a:"Bonnie Tyler",party:1,url:""},
+{t:"Take On Me",a:"a-ha",party:1,url:""},
+{t:"You Shook Me All Night Long",a:"AC/DC",party:1,url:""},
+{t:"Summer of '69",a:"Bryan Adams",party:1,url:""},
+{t:"Girls Just Want to Have Fun",a:"Cyndi Lauper",party:1,url:""},
+{t:"Footloose",a:"Kenny Loggins",party:1,url:""},
+{t:"9 to 5",a:"Dolly Parton",party:1,url:""},
+{t:"Walking on Sunshine",a:"Katrina & the Waves",party:1,url:""},
+{t:"Jessie's Girl",a:"Rick Springfield",party:1,url:""},
+{t:"Come On Eileen",a:"Dexys Midnight Runners",party:1,url:""},
+{t:"Love Shack",a:"The B-52's",party:1,url:""},
+{t:"Don't You (Forget About Me)",a:"Simple Minds",party:1,url:""},
+{t:"Islands in the Stream",a:"Kenny Rogers & Dolly Parton",party:1,url:""},
+{t:"Don't Go Breaking My Heart",a:"Elton John & Kiki Dee",party:1,url:""},
+{t:"I Got You Babe",a:"Sonny & Cher",party:1,url:""},
+{t:"You're the One That I Want",a:"John Travolta & Olivia Newton-John",party:1,url:""},
+{t:"Wonderwall",a:"Oasis",party:1,url:""},
+{t:"Mr. Brightside",a:"The Killers",party:1,url:""},
+{t:"Baby Got Back",a:"Sir Mix-a-Lot",party:1,url:""},
+{t:"Ice Ice Baby",a:"Vanilla Ice",party:1,url:""},
+{t:"I Want It That Way",a:"Backstreet Boys",party:1,url:""},
+{t:"No Scrubs",a:"TLC",party:1,url:""},
+{t:"Wannabe",a:"Spice Girls",party:1,url:""},
+{t:"Bye Bye Bye",a:"*NSYNC",party:1,url:""},
 ];
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -166,28 +200,35 @@ const link = s => s.url ? s.url :
 const out = document.getElementById("out"), q = document.getElementById("q"), az = document.getElementById("az");
 let filter = "all";
 
+const card = s => `
+      <a class="song${s.fav?" fav":""}" href="${esc(link(s))}" target="_blank" rel="noopener">
+        <span class="star" aria-label="${s.fav?"Favorite":""}">${s.fav?"★":""}</span>
+        <span class="t"><b>${esc(s.t)}</b><small>${esc(s.a)}</small></span>
+        <span class="go${s.url?"":" s"}">${s.url?"▶ Video":"Search"}</span>
+      </a>`;
+
 function render(){
   const words = norm(q.value).split(" ").filter(Boolean);
   const list = SONGS.filter(s => {
+    if (filter==="party" && !s.party) return false;
+    if (["fav","classic","pop"].includes(filter) && s.party) return false;
     if (filter==="fav" && !s.fav) return false;
     if (filter==="classic" && !s.classic) return false;
     if (filter==="pop" && s.classic) return false;
     const hay = norm(s.t+" "+s.a);
     return words.every(w => hay.includes(w));
   });
+  const xmas = list.filter(s => !s.party), party = list.filter(s => s.party);
   const groups = {};
-  list.forEach(s => { const L = key(s)[0].toUpperCase(); (groups[L] ||= []).push(s); });
+  xmas.forEach(s => { const L = key(s)[0].toUpperCase(); (groups[L] ||= []).push(s); });
   const letters = Object.keys(groups);
-  out.innerHTML = list.length ? letters.map(L => `
-    <section class="grp" id="l-${L}"><h2>${L}</h2><div class="list">${groups[L].map(s => `
-      <a class="song${s.fav?" fav":""}" href="${esc(link(s))}" target="_blank" rel="noopener">
-        <span class="star" aria-label="${s.fav?"Favorite":""}">${s.fav?"★":""}</span>
-        <span class="t"><b>${esc(s.t)}</b><small>${esc(s.a)}</small></span>
-        <span class="go${s.url?"":" s"}">${s.url?"▶ Video":"Search"}</span>
-      </a>`).join("")}</div></section>`).join("")
+  out.innerHTML = list.length
+    ? letters.map(L => `<section class="grp" id="l-${L}"><h2>${L}</h2><div class="list">${groups[L].map(card).join("")}</div></section>`).join("")
+      + (party.length ? `<section class="grp party" id="party"><h2>🎤 Party Hits</h2><p class="sub">Not Christmas songs, just crowd favorites.</p><div class="list">${party.map(card).join("")}</div></section>` : "")
     : `<p class="empty">No songs match “${esc(q.value)}”. Try a shorter search.</p>`;
   az.innerHTML = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(L =>
     groups[L] ? `<a href="#l-${L}">${L}</a>` : `<span aria-hidden="true">${L}</span>`).join("")
+    + (party.length ? `<a href="#party" style="padding:0 10px">🎤 Party</a>` : "")
     + `<span class="count">${list.length} of ${SONGS.length} songs</span>`;
 }
 
